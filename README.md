@@ -1,7 +1,23 @@
 # Seizo-Noise
 
-> **Engineering update, 24 October 2026:** A separate [**Seizo Noise v2.1 native KiCad source**](v2_1/ENGINEERING_REVIEW.md) and matching [BOM](purchasing/BOM_HalfLife_v2_1.csv) have been added. The narrative and screenshots below document the original **v1 ESP32/12V board**, not the simplified v2.1 5V Pi audio carrier. The root BOM now shows the **v2.1 priced subset** ($34.46 before missing shipping, tax and hardware); the complete legacy v1 BOM is [archived](purchasing/legacy_v1_BOM_archive.csv). v2.1 CAD has archived clean ERC/DRC but is not approved for PCB fabrication or order until the actual jack and potentiometer fit is checked. Neither board has been physically assembled or audio-tested. This note is a technical engineering update and does not alter the owner's account of the project.
+> **Engineering update, 24 October 2026:** A separate [**Seizo Noise v2.1 native KiCad source**](v2_1/ENGINEERING_REVIEW.md) and matching [BOM](purchasing/BOM_HalfLife_v2_1.csv) have been added. The original project narrative and PCB screenshots below document the original **v1 ESP32/12V board**, not the simplified v2.1 5V Pi audio carrier. The root BOM now shows the **v2.1 priced subset** ($34.46 before missing shipping, tax and hardware); the complete legacy v1 BOM is [archived](purchasing/legacy_v1_BOM_archive.csv). v2.1 CAD has archived clean ERC/DRC but is not approved for PCB fabrication or order until the actual jack and potentiometer fit is checked. Neither board has been physically assembled or audio-tested. This note is a technical engineering update and does not alter the owner's account of the project.
 
+## Seizo Noise v2.1 schematic and features
+
+Seizo Noise v2.1 is the audio board for the Seizo robotic arm. It takes stereo audio from a Raspberry Pi 4 or laptop and feeds a single speaker through an external amplifier.
+
+![Seizo Noise v2.1 schematic showing the 5 V power input, stereo AUX mixer, volume control and amplifier header](images/Seizo-Noise-v2.1-5V-schematic.png)
+
+This is an image of the schematics for Seizo Noise. It's really cool to be honest
+
+[Open the full schematic in KiCad](v2_1/Seizo_Noise_v2.kicad_sch) for component names and values.
+
+- **Audio input and volume.** A 3.5 mm AUX jack accepts stereo audio. Two 4.7 kΩ resistors mix left and right into mono, and a 10 kΩ audio-taper knob adjusts the volume.
+- **Speaker output.** A four-pin header sends the mono signal and power to an external PAM8302 amplifier. The 4 Ω, 3 W-rated speaker connects directly to the amplifier.
+- **Power and test points.** A separate regulated 5 V supply feeds the audio board through a resettable fuse and a reverse-polarity protection diode. Three test points expose the protected supply, ground and the volume-adjusted audio signal.
+- **Microphone input for the robot.** A USB microphone plugs directly into the Raspberry Pi. Voice recognition runs in software on the Pi if configured.
+
+The CAD has passed KiCad checks. Physical fit and audio playback still need testing. [Assembly and test plan](v2_1/docs/ASSEMBLY_AND_TEST.md)
 
 ## Current Seizo Noise v2.1 BOM and pricing (October 24, 2026)
 
